@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 213 49% 10%;
+    --brand: 210 71% 38%;
+    --accent: 38 91% 55%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Rolagem suave apenas ao navegar pelas âncoras do menu — evita
+     conflito com o "scroll lock" do hero (que reposiciona em 0,0). */
+  html.smooth-anchors {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-sand text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Compensa o header fixo ao navegar por âncoras */
+  section[id] {
+    scroll-margin-top: 90px;
+  }
+}
+
+@layer components {
+  .container-tight {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2;
+  }
+
+  .btn-wa {
+    @apply btn bg-whatsapp px-6 py-3 text-white shadow-soft hover:bg-whatsapp-dark hover:-translate-y-0.5 focus-visible:ring-whatsapp/40 active:translate-y-0;
+  }
+
+  .btn-amber {
+    @apply btn bg-amber-brand px-6 py-3 text-ink shadow-soft hover:bg-amber-dark hover:-translate-y-0.5 focus-visible:ring-amber-brand/40 active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/30 px-6 py-3 text-white hover:bg-white/10;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-brand;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card;
+  }
+}
+
+/* Faixa de gradiente de marca reutilizável */
+.brand-gradient {
+  background: linear-gradient(135deg, #0b1b2e 0%, #102841 55%, #14406f 100%);
+}
